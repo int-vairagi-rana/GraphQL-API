@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "@apollo/server": "^4.13.0",
+    "@types/axios": "^0.9.36",
+    "axios": "^1.18.1",
+    "body-parser": "^2.3.0",
+    "cors": "^2.8.6",
+    "express": "^4.22.2",
+    "express4": "^0.0.1",
+    "graphql": "^16.14.2"
+  }
+}
