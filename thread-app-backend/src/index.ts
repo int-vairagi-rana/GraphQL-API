@@ -1,28 +1,12 @@
 import express from "express";
-import { ApolloServer } from "@apollo/server";
 import { expressMiddleware } from "@as-integrations/express5";
+import createApolloGraphqlSever from "./graphql/index.js"
+import 'dotenv/config';
+
 
 async function init() {
     const app = express();
     const PORT = Number(process.env.PORT) || 8000;
-
-    //Create graphql server 
-    const gqlServer = new ApolloServer({
-        typeDefs: `
-           type Query {
-               hello : String!
-               say(name:String):String
-            }`,                          //schema as string
-        resolvers: {
-            Query : {
-                hello : ()=>  `Hey there , I am graphql server`,
-                say:(_,{name}:{name:string})=> `Hey ${name},How are you?`
-            }
-        }                               //actual function which executes
-    })
-
-    //start the graphql server 
-    await gqlServer.start();
 
     app.use(express.json());
 
@@ -34,6 +18,7 @@ async function init() {
     });
 
     //graphql
+    const gqlServer = await createApolloGraphqlSever();
     app.use("/graphql",expressMiddleware(gqlServer));
 
     app.listen(8000, () => {
