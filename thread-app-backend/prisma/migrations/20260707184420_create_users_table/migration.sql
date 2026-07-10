@@ -1,4 +1,4 @@
-npx prisma generate-- CreateTable
+--CreateTable
 CREATE TABLE "users" (
     "id" TEXT NOT NULL,
     "first_name" TEXT NOT NULL,

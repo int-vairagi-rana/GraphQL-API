@@ -1,6 +1,3 @@
-export const Queries = `#graphql
-
-    hello:String
-
-
+export const Queries = `
+        getUserToken(email:String!,password:String!):String
 `;
