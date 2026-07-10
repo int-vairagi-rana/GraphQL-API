@@ -6,6 +6,10 @@ const queries = {
             password:payload.password
         });
         return token;
+    },
+
+    getCurrentLoggedInUser:async(_:any,paramter:any,context:any)=>{
+        return context.user;
     }
 }
 

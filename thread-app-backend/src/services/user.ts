@@ -45,6 +45,10 @@ class UserService {
 
     }
 
+    public static decodeJWTToken(token:string) {
+        return JWT.verify(token,JWT_TOKEN_SECRET);
+    }
+
 
     public static async  getUserToken(payload:getUserTokenPayload){
         const {email , password} = payload;
@@ -58,7 +62,7 @@ class UserService {
         if(userHashPassword != user.password)  throw new Error('Incorrect password');
 
         //generate a token
-        const token = JWT.sign({ id:user.id , email: user.email },'JWT_SECRET');
+        const token = JWT.sign({ id:user.id , email: user.email },JWT_TOKEN_SECRET);
         return token;
 
     }

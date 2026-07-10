@@ -6,6 +6,7 @@ async function createApolloGraphqlSever(){
     //Create graphql server 
     const gqlServer = new ApolloServer({
         typeDefs: `
+           ${User.typeDefs},
            type Query {
                ${User.Queries}
             }
@@ -15,7 +16,11 @@ async function createApolloGraphqlSever(){
             //schema as string
         resolvers: {                   //actual function which executes
             Query : {
-                ...User.resolvers.queries
+                ...User.resolvers.queries,
+                // getContext:(_:any,parameters:any,context)=>{
+                //     console.log("context",context);
+                //     return "okay";
+                // }
             },
             Mutation:{
                 ...User.resolvers.mutations
